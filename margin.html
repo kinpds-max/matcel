@@ -180,7 +180,7 @@ hr.dv { border:none; border-top:1px solid rgba(255,255,255,0.08); margin:7px 0; 
 <body>
 <div class="header">
   <h1>🧮 매트 마진 계산기</h1>
-  <p>2026 제품별 단가표 기준</p>
+  <p>2026 제품별 단가표 기준 · 600 방염 지사가 추천안</p>
 </div>
 
 <div class="wrap">
@@ -188,20 +188,7 @@ hr.dv { border:none; border-top:1px solid rgba(255,255,255,0.08); margin:7px 0; 
 <!-- ① 제품 -->
 <div class="card">
   <div class="card-label">📦 제품 선택</div>
-  <select id="prodSel" onchange="onProd()">
-    <option value="0">600 엠보</option>
-    <option value="1">600 라인</option>
-    <option value="2">600 레더 센터 (베이지 라인)</option>
-    <option value="3">600 레더 사이드 (베이지 라인)</option>
-    <option value="4">800 그레이</option>
-    <option value="5">1000 레더 (화이트 엠보)</option>
-    <option value="6">1200*1200 센터</option>
-    <option value="7">1200*640 사이드64</option>
-    <option value="8">1200*600 센터/사이드</option>
-    <option value="9">1200*1200 레더 센터 (베이지 라인)</option>
-    <option value="10">1200*640 레더 사이드64 (베이지 라인)</option>
-    <option value="11">1200*600 레더 센터/사이드 (베이지 라인)</option>
-  </select>
+  <select id="prodSel" onchange="onProd()"><option value="0">600 플랫</option><option value="1">600 방염</option><option value="2">800 그레이</option><option value="3">원픽</option><option value="4">원픽프리미엄</option><option value="5">1000 일반</option><option value="6">1000 프리미엄</option><option value="7">1000 엠보방염</option><option value="8">1200×1200 레더</option><option value="9">1200×640 레더</option><option value="10">1200×600 레더</option></select><details style="margin-top:10px"><summary style="cursor:pointer;color:#94a3b8;font-size:12px">기존 제품 참고용 (6종)</summary><div style="display:grid;gap:6px;margin-top:8px"><button class="price-btn" onclick="selectLegacy(11)">600 라인</button><button class="price-btn" onclick="selectLegacy(12)">600 엠보</button><button class="price-btn" onclick="selectLegacy(13)">600 레더</button><button class="price-btn" onclick="selectLegacy(14)">1200×1200 일반</button><button class="price-btn" onclick="selectLegacy(15)">1200×640 일반</button><button class="price-btn" onclick="selectLegacy(16)">1200×600 일반</button></div></details>
   <span id="prodBadge" class="prod-badge"></span>
 </div>
 
@@ -312,7 +299,7 @@ hr.dv { border:none; border-top:1px solid rgba(255,255,255,0.08); margin:7px 0; 
   </div>
   <hr class="dv">
   <div class="rrow tot">
-    <span class="lbl" style="font-weight:700;color:#e2e8f0;font-size:14px;">마진 (세전)</span>
+    <span class="lbl" style="font-weight:700;color:#e2e8f0;font-size:14px;">차익 (VAT 정산 전)</span>
     <span class="val" id="rMargin">—</span>
   </div>
 </div>
@@ -342,89 +329,358 @@ hr.dv { border:none; border-top:1px solid rgba(255,255,255,0.08); margin:7px 0; 
 // delivSupport: 배송비지원 장당 (600=300, 800이상=1500)
 const P = [
   {
-    name:"600 엠보", sz:"600", buy:14000,
-    jisa:{"지사판매가":18000,"지사지원가":17500,"지사이전공구가":16500},
-    dealer:{"대리점판매가":18500,"대리점지원가":18000},
-    consumer:{"소비자가(셀프)":23000,"소비자가(시공)":27000},
-    install:3000, deliver:1000, cash:1000, delivSupport:300, consDeliver:600, consDeliverHalf:300,
+    "name": "600 플랫",
+    "sz": "600",
+    "buy": 14181.81818181818,
+    "jisa": {
+      "지사판매가": 18000
+    },
+    "dealer": {},
+    "consumer": {
+      "소비자가(시공)": 27000
+    },
+    "install": 3000,
+    "deliver": 1000,
+    "cash": 1000,
+    "delivSupport": 400,
+    "consDeliver": 600,
+    "consDeliverHalf": 300,
+    "buyVat": 15600
   },
   {
-    name:"600 라인", sz:"600", buy:13000,
-    jisa:{"지사판매가":17500,"지사지원가":17000,"지사이전공구가":16000},
-    dealer:{"대리점판매가":18000,"대리점지원가":17500},
-    consumer:{"소비자가(셀프)":23000,"소비자가(시공)":27000},
-    install:3000, deliver:1000, cash:1000, delivSupport:300, consDeliver:600, consDeliverHalf:300,
+    "name": "600 방염",
+    "sz": "600",
+    "buy": 17000,
+    "jisa": {
+      "지사판매가": 21500
+    },
+    "dealer": {},
+    "consumer": {
+      "소비자가(시공)": 30000
+    },
+    "install": 3000,
+    "deliver": 1000,
+    "cash": 1000,
+    "delivSupport": 400,
+    "consDeliver": 600,
+    "consDeliverHalf": 300,
+    "buyVat": 18700
   },
   {
-    name:"600 레더 센터 (베이지 라인)", sz:"600", buy:14900,
-    jisa:{"지사판매가":19500,"지사지원가":19000},
-    dealer:{"대리점판매가":20000,"대리점지원가":19500},
-    consumer:{"소비자가(셀프)":25000,"소비자가(시공)":29000},
-    install:3000, deliver:1000, cash:1000, delivSupport:300, consDeliver:600, consDeliverHalf:300,
+    "name": "800 그레이",
+    "sz": "800",
+    "buy": 27999.999999999996,
+    "jisa": {
+      "지사판매가": 36000,
+      "지사지원가": 35500,
+      "지사이전공구가": 32500
+    },
+    "dealer": {
+      "대리점판매가": 36500,
+      "대리점지원가": 36000
+    },
+    "consumer": {
+      "소비자가(셀프)": 43000,
+      "소비자가(시공)": 50000
+    },
+    "install": 5300,
+    "deliver": 1500,
+    "cash": 1000,
+    "delivSupport": 1500,
+    "consDeliver": 1500,
+    "consDeliverHalf": 1000,
+    "buyVat": 30800
   },
   {
-    name:"600 레더 사이드 (베이지 라인)", sz:"600", buy:15100,
-    jisa:{"지사판매가":19500,"지사지원가":19000},
-    dealer:{"대리점판매가":20000,"대리점지원가":19500},
-    consumer:{"소비자가(셀프)":25000,"소비자가(시공)":29000},
-    install:3000, deliver:1000, cash:1000, delivSupport:300, consDeliver:600, consDeliverHalf:300,
+    "name": "원픽",
+    "sz": "1000",
+    "buy": 27272.727272727272,
+    "jisa": {
+      "지사판매가": 39000
+    },
+    "dealer": {},
+    "consumer": {
+      "소비자가(시공)": 62000
+    },
+    "install": 8300,
+    "deliver": 2000,
+    "cash": 1000,
+    "delivSupport": 1500,
+    "consDeliver": 1500,
+    "consDeliverHalf": 1000,
+    "buyVat": 30000
   },
   {
-    name:"800 그레이", sz:"800", buy:28000,
-    jisa:{"지사판매가":36000,"지사지원가":35500,"지사이전공구가":32500},
-    dealer:{"대리점판매가":36500,"대리점지원가":36000},
-    consumer:{"소비자가(셀프)":43000,"소비자가(시공)":50000},
-    install:5300, deliver:1500, cash:1000, delivSupport:1500, consDeliver:1500, consDeliverHalf:1000,
+    "name": "원픽프리미엄",
+    "sz": "1000",
+    "buy": 31818.181818181816,
+    "jisa": {
+      "지사판매가": 44000
+    },
+    "dealer": {},
+    "consumer": {
+      "소비자가(시공)": 67000
+    },
+    "install": 8300,
+    "deliver": 2000,
+    "cash": 1000,
+    "delivSupport": 1500,
+    "consDeliver": 1500,
+    "consDeliverHalf": 1000,
+    "buyVat": 35000
   },
   {
-    name:"1000 레더 (화이트 엠보)", sz:"1000", buy:52500,
-    jisa:{"지사판매가":70000},
-    dealer:{},
-    consumer:{"소비자가(셀프)":90000,"소비자가(시공)":100000},
-    install:8300, deliver:2000, cash:1000, delivSupport:1500, consDeliver:1500, consDeliverHalf:1000,
+    "name": "1000 일반",
+    "sz": "1000",
+    "buy": 36363.63636363636,
+    "jisa": {
+      "지사판매가": 55000
+    },
+    "dealer": {},
+    "consumer": {
+      "소비자가(시공)": 80000
+    },
+    "install": 8300,
+    "deliver": 2000,
+    "cash": 1000,
+    "delivSupport": 1500,
+    "consDeliver": 1500,
+    "consDeliverHalf": 1000,
+    "buyVat": 40000
   },
   {
-    name:"1200*1200 센터", sz:"1200×1200", buy:66100,
-    jisa:{"지사판매가":86000},
-    dealer:{},
-    consumer:{"소비자가(셀프)":105000,"소비자가(시공)":135000},
-    install:12000, deliver:5000, cash:2000, delivSupport:1500, consDeliver:1500, consDeliverHalf:1000,
+    "name": "1000 프리미엄",
+    "sz": "1000",
+    "buy": 40909.090909090904,
+    "jisa": {
+      "지사판매가": 60000
+    },
+    "dealer": {},
+    "consumer": {
+      "소비자가(시공)": 85000
+    },
+    "install": 8300,
+    "deliver": 2000,
+    "cash": 1000,
+    "delivSupport": 1500,
+    "consDeliver": 1500,
+    "consDeliverHalf": 1000,
+    "buyVat": 45000
   },
   {
-    name:"1200*640 사이드64", sz:"1200×640", buy:36900,
-    jisa:{"지사판매가":49000},
-    dealer:{},
-    consumer:{"소비자가(셀프)":52500,"소비자가(시공)":67500},
-    install:12000, deliver:5000, cash:2000, delivSupport:1500, consDeliver:1500, consDeliverHalf:1000,
+    "name": "1000 엠보방염",
+    "sz": "1000",
+    "buy": 50909.090909090904,
+    "jisa": {
+      "지사판매가": 70000
+    },
+    "dealer": {},
+    "consumer": {
+      "소비자가(셀프)": 90000,
+      "소비자가(시공)": 100000
+    },
+    "install": 8300,
+    "deliver": 2000,
+    "cash": 1000,
+    "delivSupport": 1500,
+    "consDeliver": 1500,
+    "consDeliverHalf": 1000,
+    "buyVat": 56000
   },
   {
-    name:"1200*600 센터/사이드", sz:"1200×600", buy:36400,
-    jisa:{"지사판매가":48000},
-    dealer:{},
-    consumer:{"소비자가(셀프)":52500,"소비자가(시공)":67500},
-    install:12000, deliver:5000, cash:2000, delivSupport:1500, consDeliver:1500, consDeliverHalf:1000,
+    "name": "1200×1200 레더",
+    "sz": "1200×1200",
+    "buy": 73981.81818181818,
+    "jisa": {
+      "지사판매가": 94000
+    },
+    "dealer": {},
+    "consumer": {
+      "소비자가(셀프)": 120000,
+      "소비자가(시공)": 155000
+    },
+    "install": 12000,
+    "deliver": 5000,
+    "cash": 2000,
+    "delivSupport": 1500,
+    "consDeliver": 1500,
+    "consDeliverHalf": 1000,
+    "buyVat": 81380
   },
   {
-    name:"1200*1200 레더 센터 (베이지 라인)", sz:"1200×1200", buy:72800,
-    jisa:{"지사판매가":94000},
-    dealer:{},
-    consumer:{"소비자가(셀프)":120000,"소비자가(시공)":155000},
-    install:12000, deliver:5000, cash:2000, delivSupport:1500, consDeliver:1500, consDeliverHalf:1000,
+    "name": "1200×640 레더",
+    "sz": "1200×640",
+    "buy": 41290.90909090909,
+    "jisa": {
+      "지사판매가": 54000
+    },
+    "dealer": {},
+    "consumer": {
+      "소비자가(셀프)": 60000,
+      "소비자가(시공)": 77500
+    },
+    "install": 12000,
+    "deliver": 5000,
+    "cash": 2000,
+    "delivSupport": 1500,
+    "consDeliver": 1500,
+    "consDeliverHalf": 1000,
+    "buyVat": 45420
   },
   {
-    name:"1200*640 레더 사이드64 (베이지 라인)", sz:"1200×640", buy:40700,
-    jisa:{"지사판매가":54000},
-    dealer:{},
-    consumer:{"소비자가(셀프)":60000,"소비자가(시공)":77500},
-    install:12000, deliver:5000, cash:2000, delivSupport:1500, consDeliver:1500, consDeliverHalf:1000,
+    "name": "1200×600 레더",
+    "sz": "1200×600",
+    "buy": 40790.90909090909,
+    "jisa": {
+      "지사판매가": 53000
+    },
+    "dealer": {},
+    "consumer": {
+      "소비자가(셀프)": 60000,
+      "소비자가(시공)": 77500
+    },
+    "install": 12000,
+    "deliver": 5000,
+    "cash": 2000,
+    "delivSupport": 1500,
+    "consDeliver": 1500,
+    "consDeliverHalf": 1000,
+    "buyVat": 44870
   },
   {
-    name:"1200*600 레더 센터/사이드 (베이지 라인)", sz:"1200×600", buy:40200,
-    jisa:{"지사판매가":53000},
-    dealer:{},
-    consumer:{"소비자가(셀프)":60000,"소비자가(시공)":77500},
-    install:12000, deliver:5000, cash:2000, delivSupport:1500, consDeliver:1500, consDeliverHalf:1000,
+    "name": "600 라인",
+    "sz": "600",
+    "buy": 13272.727272727272,
+    "jisa": {
+      "지사판매가": 17500,
+      "지사지원가": 17000,
+      "지사이전공구가": 16000
+    },
+    "dealer": {
+      "대리점판매가": 18000,
+      "대리점지원가": 17500
+    },
+    "consumer": {
+      "소비자가(셀프)": 23000,
+      "소비자가(시공)": 27000
+    },
+    "install": 3000,
+    "deliver": 1000,
+    "cash": 1000,
+    "delivSupport": 400,
+    "consDeliver": 600,
+    "consDeliverHalf": 300,
+    "buyVat": 14600
   },
+  {
+    "name": "600 엠보",
+    "sz": "600",
+    "buy": 14090.90909090909,
+    "jisa": {
+      "지사판매가": 18000,
+      "지사지원가": 17500,
+      "지사이전공구가": 16500
+    },
+    "dealer": {
+      "대리점판매가": 18500,
+      "대리점지원가": 18000
+    },
+    "consumer": {
+      "소비자가(셀프)": 23000,
+      "소비자가(시공)": 27000
+    },
+    "install": 3000,
+    "deliver": 1000,
+    "cash": 1000,
+    "delivSupport": 400,
+    "consDeliver": 600,
+    "consDeliverHalf": 300,
+    "buyVat": 15500
+  },
+  {
+    "name": "600 레더",
+    "sz": "600",
+    "buy": 15090.90909090909,
+    "jisa": {
+      "지사판매가": 19500,
+      "지사지원가": 19000
+    },
+    "dealer": {
+      "대리점판매가": 20000,
+      "대리점지원가": 19500
+    },
+    "consumer": {
+      "소비자가(셀프)": 25000,
+      "소비자가(시공)": 29000
+    },
+    "install": 3000,
+    "deliver": 1000,
+    "cash": 1000,
+    "delivSupport": 400,
+    "consDeliver": 600,
+    "consDeliverHalf": 300,
+    "buyVat": 16600
+  },
+  {
+    "name": "1200×1200 일반",
+    "sz": "1200×1200",
+    "buy": 67281.81818181818,
+    "jisa": {
+      "지사판매가": 86000
+    },
+    "dealer": {},
+    "consumer": {
+      "소비자가(셀프)": 105000,
+      "소비자가(시공)": 135000
+    },
+    "install": 12000,
+    "deliver": 5000,
+    "cash": 2000,
+    "delivSupport": 1500,
+    "consDeliver": 1500,
+    "consDeliverHalf": 1000,
+    "buyVat": 74010
+  },
+  {
+    "name": "1200×640 일반",
+    "sz": "1200×640",
+    "buy": 37490.90909090909,
+    "jisa": {
+      "지사판매가": 49000
+    },
+    "dealer": {},
+    "consumer": {
+      "소비자가(셀프)": 52500,
+      "소비자가(시공)": 67500
+    },
+    "install": 12000,
+    "deliver": 5000,
+    "cash": 2000,
+    "delivSupport": 1500,
+    "consDeliver": 1500,
+    "consDeliverHalf": 1000,
+    "buyVat": 41240
+  },
+  {
+    "name": "1200×600 일반",
+    "sz": "1200×600",
+    "buy": 36990.90909090909,
+    "jisa": {
+      "지사판매가": 48000
+    },
+    "dealer": {},
+    "consumer": {
+      "소비자가(셀프)": 52500,
+      "소비자가(시공)": 67500
+    },
+    "install": 12000,
+    "deliver": 5000,
+    "cash": 2000,
+    "delivSupport": 1500,
+    "consDeliver": 1500,
+    "consDeliverHalf": 1000,
+    "buyVat": 40690
+  }
 ];
 
 const SZ_COL = {
@@ -723,7 +979,7 @@ function calc() {
   autoSuggestEI(qty);
 
   // 매입원가: 공장공급가 × 1.1 (VAT 포함으로 통일)
-  const buyUnit = Math.round(p.buy * 1.1);
+  const buyUnit = p.buyVat ?? Math.round(p.buy * 1.1);
 
   // 판매가 (모두 VAT 포함)
   const isCons = sellMode === 'consumer';
@@ -855,6 +1111,7 @@ function calc() {
   });
 }
 
+function selectLegacy(i) { const el=document.getElementById('prodSel'); let opt=el.querySelector('option[data-legacy]'); if(opt) opt.remove(); opt=new Option(P[i].name+' (참고용)',i); opt.dataset.legacy='1'; el.add(opt); el.value=String(i); onProd(); }
 function getP() { return P[+document.getElementById('prodSel').value]; }
 function fmt(n) { return Math.round(n).toLocaleString('ko-KR'); }
 function mcolor(r) {
