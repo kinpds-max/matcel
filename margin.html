@@ -318,7 +318,7 @@ hr.dv { border:none; border-top:1px solid rgba(255,255,255,0.08); margin:7px 0; 
   </table>
 </div>
 
-<div class="card"><div class="card-label">본사·지사 실수익 비교</div><div class="price-grid g2"><button class="price-btn" onclick="document.getElementById('qtyInp').value=getP().home||1;calc()">34평 기준 수량</button><button class="price-btn" onclick="document.getElementById('qtyInp').value=getP().box;calc()">1박스 수량</button></div><label>시공 할인 (장당)</label><input type="number" id="profitDiscount" value="1000" min="0" oninput="calc()"><label>가구당 기타 비용 (VAT 제외)</label><input type="number" id="profitExpense" value="100000" min="0" oninput="calc()"><label>가정 세율 (%)</label><input type="number" id="profitTax" value="11" min="0" max="100" oninput="calc()"><label>월 판매 가구 수</label><input type="number" id="profitHomes" value="10" min="1" oninput="calc()"><div id="profitDetail" style="margin-top:12px"></div><p style="font-size:11px;color:#94a3b8;margin-top:8px">VAT 포함 원가·시공비의 매입세액 공제 가정. 고정비·AS·별도 배송비 제외. 지사 공급은 배송지원 차감. 1000 방염 박스 4장 및 680·800 가구 수량은 추정. 1200 사이드는 실제 수량 입력.</p></div><div class="footnote">* 모든 금액 VAT 포함 기준 · 2026 제품별 단가표</div>
+<div class="card"><div class="card-label">본사·지사 실수익 비교</div><div class="price-grid g2"><button class="price-btn" onclick="document.getElementById('qtyInp').value=getP().home||1;calc()">34평 기준 수량</button><button class="price-btn" onclick="document.getElementById('qtyInp').value=getP().box;calc()">1박스 수량</button></div><label>시공 할인 (장당)</label><input type="number" id="profitDiscount" value="1000" min="0" oninput="calc()"><label>가구당 기타 비용 (VAT 제외)</label><input type="number" id="profitExpense" value="100000" min="0" oninput="calc()"><label>가정 세율 (%)</label><input type="number" id="profitTax" value="11" min="0" max="100" oninput="calc()"><label>월 판매 가구 수</label><input type="number" id="profitHomes" value="10" min="1" oninput="calc()"><div id="profitDetail" style="margin-top:12px"></div><div style="margin-top:20px;padding:12px;border:1px solid #475569;border-radius:12px"><h2 style="font-size:17px">전체 제품 34평 마진 비교</h2><p style="font-size:12px;color:#94a3b8">VAT 정산·기타 운영비 차감 전. 배송지원은 본사 공급에 적용. 680·800 수량 추정, 1200 사이드는 혼합 수량에 따라 별도 계산.</p><div id="allProfitCharts"></div></div><p style="font-size:11px;color:#94a3b8;margin-top:8px">VAT 포함 원가·시공비의 매입세액 공제 가정. 고정비·AS·별도 배송비 제외. 지사 공급은 배송지원 차감. 1000 방염 박스 4장 및 680·800 가구 수량은 추정. 1200 사이드는 실제 수량 입력.</p></div><div class="footnote">* 모든 금액 VAT 포함 기준 · 2026 제품별 단가표</div>
 </div>
 
 <script>
@@ -359,8 +359,8 @@ const P = [
     },
     "dealer": {},
     "consumer": {
-      "소비자가(시공)": 30000,
-      "소비자가(셀프)": 26000
+      "소비자가(시공)": 31000,
+      "소비자가(셀프)": 28000
     },
     "install": 3000,
     "deliver": 1000,
@@ -377,12 +377,12 @@ const P = [
     "sz": "680",
     "buy": 18181.81818181818,
     "jisa": {
-      "지사판매가": 23500
+      "지사판매가": 24000
     },
     "dealer": {},
     "consumer": {
-      "소비자가(시공)": 34000,
-      "소비자가(셀프)": 28000
+      "소비자가(시공)": 35000,
+      "소비자가(셀프)": 29000
     },
     "install": 4100,
     "deliver": 1500,
@@ -399,7 +399,7 @@ const P = [
     "sz": "800",
     "buy": 27999.999999999996,
     "jisa": {
-      "지사판매가": 36000,
+      "지사판매가": 37000,
       "지사지원가": 35500,
       "지사이전공구가": 32500
     },
@@ -408,8 +408,8 @@ const P = [
       "대리점지원가": 36000
     },
     "consumer": {
-      "소비자가(셀프)": 43000,
-      "소비자가(시공)": 50000
+      "소비자가(셀프)": 45000,
+      "소비자가(시공)": 52000
     },
     "install": 5300,
     "deliver": 1500,
@@ -536,11 +536,11 @@ const P = [
     "sz": "1200×1200",
     "buy": 73981.81818181818,
     "jisa": {
-      "지사판매가": 94000
+      "지사판매가": 100000
     },
     "dealer": {},
     "consumer": {
-      "소비자가(셀프)": 120000,
+      "소비자가(셀프)": 125000,
       "소비자가(시공)": 155000
     },
     "install": 12000,
@@ -558,11 +558,11 @@ const P = [
     "sz": "1200×640",
     "buy": 41290.90909090909,
     "jisa": {
-      "지사판매가": 54000
+      "지사판매가": 56000
     },
     "dealer": {},
     "consumer": {
-      "소비자가(셀프)": 65000,
+      "소비자가(셀프)": 70000,
       "소비자가(시공)": 77500
     },
     "install": 6400,
@@ -580,11 +580,11 @@ const P = [
     "sz": "1200×600",
     "buy": 40790.90909090909,
     "jisa": {
-      "지사판매가": 53000
+      "지사판매가": 55000
     },
     "dealer": {},
     "consumer": {
-      "소비자가(셀프)": 65000,
+      "소비자가(셀프)": 69000,
       "소비자가(시공)": 77500
     },
     "install": 6000,
@@ -1174,8 +1174,14 @@ function calc() {
   });
 }
 
+function renderAllProfit(d){
+ const el=document.getElementById('allProfitCharts'); if(!el)return;
+ const rows=P.slice(0,12).filter(x=>x.home>0).map(x=>({name:x.name,q:x.home,supply:(x.jisa["지사판매가"]-x.buyVat-x.delivSupport)*x.home,direct:(x.consumer["소비자가(시공)"]-d-x.buyVat-x.install)*x.home,branch:(x.consumer["소비자가(시공)"]-d-x.jisa["지사판매가"])*x.home}));
+ el.innerHTML=[["본사 지사공급 차익","supply","#6366f1"],["본사 자체시공 차익 (기사비 차감)","direct","#22c55e"],["지사 직접시공 차익","branch","#38bdf8"]].map(([title,key,color])=>{const max=Math.max(1,...rows.map(x=>x[key]));return '<h3 style="margin:18px 0 10px">'+title+'</h3>'+rows.map(x=>'<div style="margin:9px 0"><div style="display:flex;justify-content:space-between;gap:8px;font-size:13px"><span>'+x.name+' ('+x.q+'장)</span><strong>'+fmt(x[key])+'원</strong></div><div style="height:10px;background:#334155;border-radius:5px;margin-top:4px"><div style="height:100%;border-radius:5px;background:'+color+';width:'+Math.max(0,x[key]/max*100)+'%"></div></div></div>').join('')}).join('');
+}
 function renderProfit(p,q){
  const d=Math.max(0,+document.getElementById('profitDiscount').value||0), e=Math.max(0,+document.getElementById('profitExpense').value||0), t=Math.min(100,Math.max(0,+document.getElementById('profitTax').value||0))/100, h=Math.max(1,+document.getElementById('profitHomes').value||1);
+ renderAllProfit(d);
  const j=p.jisa["지사판매가"], c=p.consumer["소비자가(시공)"]-d, f=p.consumer["소비자가(셀프)"], b=p.buyVat;
  const rows=[["본사 지사공급",j,j-b-p.delivSupport,0],["지사 직접시공",c,c-j,e],["지사 기사시공",c,c-j-p.install,e],["본사 자체시공 (기사비 차감)",c,c-b-p.install,e],["본사 대표 직접시공",c,c-b,e],["지사 셀프 판매",f,f-j,0],["본사 셀프 판매",f,f-b,0]];
  document.getElementById('profitDetail').innerHTML='<div class="rrow"><span>수량 '+q+'장 / 박스 '+p.box+'장</span><span>기사비 '+fmt(p.install*q)+'원</span></div>'+rows.map(([n,rev,m,cost])=>{const pre=m*q/1.1-cost, after=pre-Math.max(0,pre)*t;return '<hr class="dv"><div style="font-weight:700">'+n+'</div><div class="rrow"><span>비용 차감 차익 / 마진율</span><span>'+fmt(m*q)+'원 / '+(rev>0? (m/rev*100).toFixed(1):'—')+'%</span></div><div class="rrow"><span>VAT 정산 후 세전</span><span>'+fmt(pre)+'원</span></div><div class="rrow"><span>예상 세후 / 월 '+h+'건</span><span>'+fmt(after)+' / '+fmt(after*h)+'원</span></div>'}).join('')+'<hr class="dv"><div class="rrow"><span>셀프 박스 판매가</span><span>'+fmt(f*p.box)+'원</span></div>';
