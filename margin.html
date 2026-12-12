@@ -276,6 +276,17 @@ hr.dv { border:none; border-top:1px solid rgba(255,255,255,0.08); margin:7px 0; 
   </div>
 </div>
 
+<!-- 특허 나비폼락 공급 견적 -->
+<div class="card">
+  <div class="card-label">🦋 특허 나비폼락 (별도 견적)</div>
+  <div class="info-box"><span>지사 공급가 / 100개 1세트</span><strong>20,000원</strong></div>
+  <div class="sec-label" style="margin-top:10px;">구매 수량 (100개 단위)</div>
+  <input id="butterflyPacks" type="number" min="0" step="1" value="0" oninput="calc()" aria-label="나비폼락 세트 수량">
+  <div class="rrow" style="margin-top:9px;"><span class="lbl" id="butterflyCount">0개</span><strong id="butterflyCharge">0원</strong></div>
+  <div style="font-size:12px;color:#86efac;margin-top:8px;">고객에게는 무상 서비스 제공 권장 (고객 청구 0원)</div>
+  <div style="font-size:11px;color:#94a3b8;margin-top:6px;">선택한 세트 수량만 지사 견적에 추가. 고객 서비스 시 지사 차익에서 차감. 본사 나비폼락 매입원가 미입력으로 본사 차익은 별도 산출.</div>
+</div>
+
 <!-- ⑥ 결과 -->
 <div class="result-card" id="resCard">
   <div style="text-align:center;">
@@ -293,13 +304,15 @@ hr.dv { border:none; border-top:1px solid rgba(255,255,255,0.08); margin:7px 0; 
     <span class="val" id="rBuy" style="color:#f87171;">—</span>
   </div>
   <div id="discDetail"></div>
+  <div class="rrow" id="butterflyQuoteRow" style="display:none"><span class="lbl">특허 나비폼락</span><span class="val" id="butterflyQuote">0원</span></div>
+  <div class="rrow" id="butterflyTotalRow" style="display:none"><span class="lbl">부자재 포함 견적 합계</span><span class="val" id="butterflyTotal" style="color:#22d3ee"></span></div>
   <div class="rrow">
     <span class="lbl">할인 합계</span>
     <span class="val" id="rDiscTotal" style="color:#fb923c;">0원</span>
   </div>
   <hr class="dv">
   <div class="rrow tot">
-    <span class="lbl" style="font-weight:700;color:#e2e8f0;font-size:14px;">차익 (VAT 정산 전)</span>
+    <span class="lbl" id="marginLabel" style="font-weight:700;color:#e2e8f0;font-size:14px;">차익 (VAT 정산 전)</span>
     <span class="val" id="rMargin">—</span>
   </div>
 </div>
@@ -1035,6 +1048,9 @@ function chgQty(d) {
   calc();
 }
 
+const BUTTERFLY_PACK_PRICE = 20000;
+const BUTTERFLY_PACK_QTY = 100;
+function getButterflyPacks() { return Math.max(0,Math.floor(Number(document.getElementById("butterflyPacks").value)||0)); }
 function calc() {
   const p   = getP();
   const qty = Math.max(1, +document.getElementById('qtyInp').value || 1);
@@ -1105,6 +1121,17 @@ function calc() {
   const totalBuy   = buyUnit  * qty;
   const totalDisc  = totalDiscUnit * qty;
   const costDisc = checked.filter(d=>['시공비','운반비','운반비(판매자전액)','운반비(판매자절반)','배송비지원(장당)'].includes(d.name)).reduce((a,d)=>a+d.amt*qty,0); const netSell = totalSell - totalDisc + costDisc + extraInstall;
+  // 나비폼락은 별도 공급 견적. 본사 매입원가 미확인이라 본사 차익에 포함하지 않음.
+  const butterflyPacks = getButterflyPacks();
+  const butterflyCost = butterflyPacks * BUTTERFLY_PACK_PRICE;
+  const butterflyBilled = isCons ? 0 : butterflyCost;
+  document.getElementById('butterflyCount').textContent=fmt(butterflyPacks*BUTTERFLY_PACK_QTY)+'개';
+  document.getElementById('butterflyCharge').textContent=fmt(butterflyCost)+'원';
+  document.getElementById('butterflyQuoteRow').style.display=butterflyPacks?'':'none';
+  document.getElementById('butterflyTotalRow').style.display=butterflyPacks?'':'none';
+  document.getElementById('butterflyQuote').textContent=isCons?'서비스 (0원)':fmt(butterflyBilled)+'원';
+  document.getElementById('butterflyTotal').textContent=fmt(netSell+butterflyBilled)+'원';
+  document.getElementById('marginLabel').textContent=butterflyPacks?'매트 차익 (부자재 제외)':'차익 (VAT 정산 전)';
   const margin     = netSell - totalBuy - costDisc;
   const mRate      = netSell > 0 ? (margin/netSell)*100 : 0;
   const mc         = mcolor(mRate);
@@ -1150,7 +1177,7 @@ function calc() {
   document.getElementById('resCard').style.cssText =
     `background:linear-gradient(135deg,${mc}14,${mc}06);border:1px solid ${mc}44;border-radius:16px;padding:20px;margin-bottom:10px`;
 
-  renderProfit(p,qty);
+  renderProfit(p,qty,butterflyCost);
   // 비교표
   const tbody = document.getElementById('cmpBody');
   tbody.innerHTML = '';
@@ -1179,12 +1206,12 @@ function renderAllProfit(d){
  const rows=P.slice(0,12).filter(x=>x.home>0).map(x=>({name:x.name,q:x.home,supply:(x.jisa["지사판매가"]-x.buyVat-x.delivSupport)*x.home,direct:(x.consumer["소비자가(시공)"]-d-x.buyVat-x.install)*x.home,branch:(x.consumer["소비자가(시공)"]-d-x.jisa["지사판매가"])*x.home}));
  el.innerHTML=[["본사 지사공급 차익","supply","#6366f1"],["본사 자체시공 차익 (기사비 차감)","direct","#22c55e"],["지사 직접시공 차익","branch","#38bdf8"]].map(([title,key,color])=>{const max=Math.max(1,...rows.map(x=>x[key]));return '<h3 style="margin:18px 0 10px">'+title+'</h3>'+rows.map(x=>'<div style="margin:9px 0"><div style="display:flex;justify-content:space-between;gap:8px;font-size:13px"><span>'+x.name+' ('+x.q+'장)</span><strong>'+fmt(x[key])+'원</strong></div><div style="height:10px;background:#334155;border-radius:5px;margin-top:4px"><div style="height:100%;border-radius:5px;background:'+color+';width:'+Math.max(0,x[key]/max*100)+'%"></div></div></div>').join('')}).join('');
 }
-function renderProfit(p,q){
+function renderProfit(p,q,butterflyCost=0){
  const d=Math.max(0,+document.getElementById('profitDiscount').value||0), e=Math.max(0,+document.getElementById('profitExpense').value||0), t=Math.min(100,Math.max(0,+document.getElementById('profitTax').value||0))/100, h=Math.max(1,+document.getElementById('profitHomes').value||1);
  renderAllProfit(d);
  const j=p.jisa["지사판매가"], c=p.consumer["소비자가(시공)"]-d, f=p.consumer["소비자가(셀프)"], b=p.buyVat;
  const rows=[["본사 지사공급",j,j-b-p.delivSupport,0],["지사 직접시공",c,c-j,e],["지사 기사시공",c,c-j-p.install,e],["본사 자체시공 (기사비 차감)",c,c-b-p.install,e],["본사 대표 직접시공",c,c-b,e],["지사 셀프 판매",f,f-j,0],["본사 셀프 판매",f,f-b,0]];
- document.getElementById('profitDetail').innerHTML='<div class="rrow"><span>수량 '+q+'장 / 박스 '+p.box+'장</span><span>기사비 '+fmt(p.install*q)+'원</span></div>'+rows.map(([n,rev,m,cost])=>{const pre=m*q/1.1-cost, after=pre-Math.max(0,pre)*t;return '<hr class="dv"><div style="font-weight:700">'+n+'</div><div class="rrow"><span>비용 차감 차익 / 마진율</span><span>'+fmt(m*q)+'원 / '+(rev>0? (m/rev*100).toFixed(1):'—')+'%</span></div><div class="rrow"><span>VAT 정산 후 세전</span><span>'+fmt(pre)+'원</span></div><div class="rrow"><span>예상 세후 / 월 '+h+'건</span><span>'+fmt(after)+' / '+fmt(after*h)+'원</span></div>'}).join('')+'<hr class="dv"><div class="rrow"><span>셀프 박스 판매가</span><span>'+fmt(f*p.box)+'원</span></div>';
+ document.getElementById('profitDetail').innerHTML='<div class="rrow"><span>수량 '+q+'장 / 박스 '+p.box+'장</span><span>기사비 '+fmt(p.install*q)+'원</span></div>'+(butterflyCost?'<p style="font-size:12px;color:#86efac;margin:8px 0">나비폼락 '+fmt(getButterflyPacks()*BUTTERFLY_PACK_QTY)+'개 / 지사 무상서비스 비용 '+fmt(butterflyCost)+'원 차감. 본사 차익 및 전체 34평 비교에는 부자재 원가 미반영.</p>':'')+rows.map(([n,rev,m,cost])=>{const accessory=n.startsWith('지사 ')?butterflyCost:0, gross=m*q-accessory, pre=gross/1.1-cost, after=pre-Math.max(0,pre)*t;return '<hr class="dv"><div style="font-weight:700">'+n+'</div><div class="rrow"><span>비용 차감 차익 / 마진율</span><span>'+fmt(gross)+'원 / '+(rev>0? (gross/(rev*q)*100).toFixed(1):'—')+'%</span></div><div class="rrow"><span>VAT 정산 후 세전</span><span>'+fmt(pre)+'원</span></div><div class="rrow"><span>예상 세후 / 월 '+h+'건</span><span>'+fmt(after)+' / '+fmt(after*h)+'원</span></div>'}).join('')+'<hr class="dv"><div class="rrow"><span>셀프 박스 판매가</span><span>'+fmt(f*p.box)+'원</span></div>';
 }
 function selectLegacy(i) { const el=document.getElementById('prodSel'); let opt=el.querySelector('option[data-legacy]'); if(opt) opt.remove(); opt=new Option(P[i].name+' (참고용)',i); opt.dataset.legacy='1'; el.add(opt); el.value=String(i); onProd(); }
 function getP() { return P[+document.getElementById('prodSel').value]; }
